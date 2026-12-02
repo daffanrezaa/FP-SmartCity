@@ -1,0 +1,379 @@
+@import "tailwindcss";
+@import "ol/ol.css";
+
+/* Design tokens — bright daylight coastal palette (ocean blue + warm sun yellow gradient on background only).
+   Legacy scale names are kept so every page inherits the light theme cleanly:
+   n-0 = white card surface, n-50 = soft sky bg, n-100 = subtle slate-blue hover/header,
+   n-200 = crisp border, n-300 = strong border, n-400 = faint text, n-500 = muted text,
+   n-700 = secondary text, n-900 = primary deep-navy ink. */
+:root {
+  --bg: #f3f8fc;
+  --surface: #ffffff;
+  --surface-2: #eff5fb;
+  --border: #d8e4f0;
+  --border-strong: #bacde0;
+  --text: #0c1e33;
+  --text-muted: #4a607a;
+  --text-faint: #6c829b;
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --on-primary: #ffffff;
+  --info: #0ea5e9;
+  --ok: #10b981;
+  --danger: #dc2626;
+  --offline: #64748b;
+  --warn: #d97706;
+
+  --navy-50: #e0f2fe;
+  --navy-100: #bae6fd;
+  --navy-700: var(--primary);
+  --navy-800: var(--primary-hover);
+  --teal-50: #e0f2fe;
+  --teal-400: #38bdf8;
+  --teal-500: var(--primary);
+  --teal-700: #0369a1;
+  --n-0: var(--surface);
+  --n-50: var(--bg);
+  --n-100: var(--surface-2);
+  --n-200: var(--border);
+  --n-300: var(--border-strong);
+  --n-400: var(--text-faint);
+  --n-500: var(--text-muted);
+  --n-700: #334e68;
+  --n-900: var(--text);
+  --ok-50: #ecfdf5;
+  --ok-200: #a7f3d0;
+  --ok-600: var(--ok);
+  --ok-700: #047857;
+  --warn-50: #fffbeb;
+  --warn-200: #fde68a;
+  --warn-600: #f59e0b;
+  --warn-700: #b45309;
+  --danger-50: #fef2f2;
+  --danger-200: #fecaca;
+  --danger-600: var(--danger);
+  --danger-700: #b91c1c;
+  --off-50: #f1f5f9;
+  --off-200: #cbd5e1;
+  --off-500: var(--offline);
+  --off-600: #475569;
+  --info-50: #f0f9ff;
+  --info-200: #bae6fd;
+  --rob-area: var(--info);
+  --subs-area: #f59e0b;
+
+  --shadow-card: 0 2px 6px rgb(12 30 51 / 0.045), 0 10px 28px -8px rgb(12 30 51 / 0.075);
+  --shadow-card-hover: 0 4px 12px -2px rgb(2 132 199 / 0.1), 0 16px 34px -10px rgb(12 30 51 / 0.11);
+  --shadow-float: 0 2px 6px rgb(12 30 51 / 0.04), 0 18px 42px -12px rgb(12 30 51 / 0.12);
+  --shadow-btn: 0 2px 6px rgb(2 132 199 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.24);
+  --shadow-pop: 0 12px 32px -8px rgb(12 30 51 / 0.14), 0 2px 6px rgb(12 30 51 / 0.05);
+  --shadow-modal: 0 24px 48px -12px rgb(12 30 51 / 0.22);
+}
+
+@theme inline {
+  --color-navy-50: var(--navy-50);
+  --color-navy-100: var(--navy-100);
+  --color-navy-700: var(--navy-700);
+  --color-navy-800: var(--navy-800);
+  --color-teal-50: var(--teal-50);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --color-teal-700: var(--teal-700);
+  --color-n-0: var(--n-0);
+  --color-n-50: var(--n-50);
+  --color-n-100: var(--n-100);
+  --color-n-200: var(--n-200);
+  --color-n-300: var(--n-300);
+  --color-n-400: var(--n-400);
+  --color-n-500: var(--n-500);
+  --color-n-700: var(--n-700);
+  --color-n-900: var(--n-900);
+  --color-ok-50: var(--ok-50);
+  --color-ok-200: var(--ok-200);
+  --color-ok-600: var(--ok-600);
+  --color-ok-700: var(--ok-700);
+  --color-warn-50: var(--warn-50);
+  --color-warn-200: var(--warn-200);
+  --color-warn-600: var(--warn-600);
+  --color-warn-700: var(--warn-700);
+  --color-danger-50: var(--danger-50);
+  --color-danger-200: var(--danger-200);
+  --color-danger-600: var(--danger-600);
+  --color-danger-700: var(--danger-700);
+  --color-off-50: var(--off-50);
+  --color-off-200: var(--off-200);
+  --color-off-500: var(--off-500);
+  --color-off-600: var(--off-600);
+  --color-rob-area: var(--rob-area);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-info: var(--info);
+  --color-info-50: var(--info-50);
+  --color-info-200: var(--info-200);
+  --color-subs-area: var(--subs-area);
+
+  --font-heading: var(--font-plex), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-float: var(--shadow-float);
+  --shadow-btn: var(--shadow-btn);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-modal: var(--shadow-modal);
+
+  --text-display: 28px;
+  --text-display--line-height: 36px;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.01em;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-h2--font-weight: 600;
+  --text-h3: 16px;
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+  --text-metric: 28px;
+  --text-metric--line-height: 32px;
+  --text-metric--font-weight: 600;
+  --text-metric-sm: 20px;
+  --text-metric-sm--line-height: 28px;
+  --text-metric-sm--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-small: 13px;
+  --text-small--line-height: 18px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-overline: 11px;
+  --text-overline--line-height: 16px;
+  --text-overline--letter-spacing: 0.06em;
+  --text-overline--font-weight: 600;
+
+  --animate-blink: blink 1.8s ease-in-out infinite;
+  --animate-fade-up: fade-up 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-rise: hero-rise 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop-in: pop-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-toast-in: toast-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-live-ring: live-ring 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-packet-travel: packet-travel 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  --animate-sonar-drop: sonar-drop 1.6s ease-in infinite;
+  --animate-float-slow: float-slow 5s ease-in-out infinite;
+  --animate-loading-bar: loading-bar 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(42px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes live-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes packet-travel {
+    0% {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(340%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes sonar-drop {
+    0% {
+      transform: translateY(0);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(110px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes loading-bar {
+    0% {
+      transform: translateX(-100%) scaleX(0.45);
+    }
+    50% {
+      transform: translateX(45%) scaleX(0.85);
+    }
+    100% {
+      transform: translateX(220%) scaleX(0.45);
+    }
+  }
+}
+
+html {
+  color-scheme: light only;
+  background-color: #e6f4fe;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #eaf6ff;
+  background-image:
+    radial-gradient(60% 45% at 12% 8%, rgb(56 189 248 / 0.32), transparent 68%),
+    radial-gradient(52% 44% at 88% 10%, rgb(250 204 21 / 0.34), transparent 65%),
+    radial-gradient(50% 42% at 82% 88%, rgb(14 165 233 / 0.2), transparent 70%),
+    linear-gradient(155deg, #dff2fe 0%, #f4faff 48%, #fef9c3 100%);
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  color: var(--n-900);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pp-ambient-bg {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal-500);
+  outline-offset: 2px;
+}
+
+/* Bright daylight basemap: clean OSM tiles without dark invert filter. */
+.pp-map {
+  background: #e6f2fa;
+}
+.pp-map .pp-basemap-fallback {
+  filter: saturate(0.88) contrast(1.02);
+}
+.pp-map .ol-attribution {
+  font-size: 12px;
+}
+.pp-map .ol-attribution ul {
+  color: var(--text-muted);
+}
+.pp-map .ol-attribution a {
+  color: var(--teal-700);
+}
+.pp-map .ol-control button {
+  background: var(--surface);
+  color: var(--text);
+}
+.pp-map .ol-control button:hover,
+.pp-map .ol-control button:focus {
+  background: var(--surface-2);
+  outline: none;
+}
+.pp-map .ol-control {
+  background: transparent;
+}
+.pp-map .ol-attribution.ol-uncollapsible,
+.pp-map .ol-attribution:not(.ol-collapsed) {
+  background: rgb(255 255 255 / 0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

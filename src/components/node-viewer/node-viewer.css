@@ -1,0 +1,374 @@
+/* Floating component callout labels positioned by NodeScene. Shown only while exploded. */
+.node-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px 2px 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 220ms ease-out, border-color 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  user-select: none;
+}
+.node-label b {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.node-label[data-show="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 420ms;
+}
+.node-label[data-state="dim"] {
+  opacity: 0.3;
+}
+.node-label[data-show="false"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.node-label[data-state="selected"] {
+  border-color: var(--primary);
+  background: #ffffff;
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-pop);
+}
+.node-label[data-state="selected"] b {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.node-label[data-state="hover"] {
+  border-color: var(--primary);
+  color: var(--text);
+}
+/* ---------- Detail popup beside the selected part ---------- */
+.nv-popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  width: min(300px, calc(100% - 24px));
+  will-change: transform;
+}
+.nv-popup-card {
+  position: relative;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.97);
+  padding: 14px 16px 16px;
+  box-shadow: var(--shadow-pop);
+  animation: nv-pop-right 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left center;
+}
+/* Small caret pointing at the part (no line). */
+.nv-popup-card::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--caret-y, 50%) - 6px);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.nv-popup[data-side="right"] .nv-popup-card::before {
+  left: -5px;
+}
+.nv-popup[data-side="left"] .nv-popup-card {
+  transform-origin: right center;
+  animation-name: nv-pop-left;
+}
+.nv-popup[data-side="left"] .nv-popup-card::before {
+  right: -5px;
+}
+.nv-popup[data-side="bottom"] .nv-popup-card {
+  transform-origin: center bottom;
+  animation-name: nv-pop-up;
+}
+.nv-popup[data-side="bottom"] .nv-popup-card::before {
+  display: none;
+}
+@keyframes nv-pop-right {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+@keyframes nv-pop-left {
+  from {
+    opacity: 0;
+    transform: translateX(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+@keyframes nv-pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes nv-step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Step number rolls up from below with a soft blur and a small settle. */
+@keyframes nv-num-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(42%) scale(0.86) rotate(-4deg);
+    filter: blur(10px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4%) scale(1.03) rotate(0.5deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes nv-copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes nv-ring-run {
+  from {
+    stroke-dashoffset: 100.53;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nv-dot-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  55% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nv-dot-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 32%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--primary) 0%, transparent);
+  }
+}
+
+/* ---------- Stepper ---------- */
+.nv-stepper {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+}
+.nv-step {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.nv-rail {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 17px);
+  right: calc(-50% + 17px);
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 999px;
+  background: var(--n-200);
+  overflow: hidden;
+}
+.nv-rail-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  transform-origin: left center;
+}
+.nv-rail-run {
+  animation: nv-step-fill var(--step-ms, 3400ms) linear forwards;
+}
+.nv-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nv-dot:hover {
+  transform: scale(1.08);
+}
+.nv-dot:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.nv-step[data-state="todo"] .nv-dot {
+  background: var(--n-100);
+  color: var(--n-500);
+}
+.nv-step[data-state="done"] .nv-dot {
+  background: color-mix(in srgb, var(--primary) 16%, white);
+  color: var(--primary);
+}
+.nv-step[data-state="current"] .nv-dot {
+  background: var(--primary);
+  color: #fff;
+  animation:
+    nv-dot-pop 460ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    nv-dot-glow 1.7s ease-in-out 460ms infinite;
+}
+.nv-dot-label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+.nv-ring {
+  position: absolute;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.nv-ring circle {
+  fill: none;
+  stroke-width: 2.4;
+}
+.nv-ring-track {
+  stroke: color-mix(in srgb, var(--primary) 18%, transparent);
+}
+.nv-ring-run {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-dasharray: 100.53;
+  stroke-dashoffset: 100.53;
+  animation: nv-ring-run var(--step-ms, 3400ms) linear forwards;
+}
+
+.nv-stage-morph {
+  transition:
+    top 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    left 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nv-backdrop-morph {
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nv-num-enter {
+  animation: nv-num-enter 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nv-copy-enter {
+  animation: nv-copy-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.nv-delay-1 {
+  animation-delay: 90ms;
+}
+
+.nv-step-progress {
+  transform-origin: left center;
+  animation: nv-step-fill var(--step-ms, 4600ms) linear forwards;
+}
+
+@media (max-width: 479px) {
+  .nv-dot {
+    width: 28px;
+    height: 28px;
+    font-size: 11.5px;
+  }
+  .nv-rail {
+    left: calc(50% + 14px);
+    right: calc(-50% + 14px);
+  }
+  .nv-ring {
+    inset: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-label,
+  .node-label[data-show="true"],
+  .nv-stage-morph,
+  .nv-backdrop-morph,
+  .nv-dot {
+    transition: none;
+  }
+  .nv-num-enter,
+  .nv-copy-enter,
+  .nv-popup-card,
+  .nv-step[data-state="current"] .nv-dot {
+    animation: none;
+  }
+}
