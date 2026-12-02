@@ -20,10 +20,6 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Pantau Pesisir",
   description: "Prototipe pemantauan air tanah dan banjir rob pesisir Kota Semarang",
-  icons: {
-    icon: "/images/logo-pantau-pesisir-a.png",
-    apple: "/images/logo-pantau-pesisir-a.png",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
